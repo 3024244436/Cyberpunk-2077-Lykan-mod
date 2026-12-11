@@ -2,7 +2,7 @@
 
 将 **1:1 W Motors Lykan Hypersport（Neon Edition 黑蓝霓虹版）** 作为独立可购买、可驾驶车辆引入《赛博朋克 2077》，基于 `Vehicle_4w_Default` 独立记录构建，**不修改、不覆盖任何原版车辆（含石中剑）**。
 
-## 特性一览
+## 特性一览（ai给我写的）
 
 - **1:1 真车比例车身**：亮黑金属漆 + 电光蓝自发光饰条 + 暗碳纤维引擎盖/尾翼 + 红色回旋镖尾灯
 - **完整动态部件**：
@@ -23,6 +23,7 @@
 - [TweakXL](https://www.nexusmods.com/cyberpunk2077/mods/4197)
 - [Cyber Engine Tweaks (CET)](https://www.nexusmods.com/cyberpunk2077/mods/107)（用于控制台刷车测试）
 - （可选）[Virtual Car Dealer](https://www.nexusmods.com/cyberpunk2077/mods/4454)（用于车商界面购买）
+- 剩下就是CET控制台相关的mod（打赛博朋克mod的肯定都装了）
 
 ---
 
@@ -36,7 +37,6 @@
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -Deploy -GamePath "你的赛博朋克2077根目录"
 ```
 
-> 如果你的游戏安装在默认路径 `G:\SteamLibrary\steamapps\common\Cyberpunk 2077`，可以省略 `-GamePath`：
 > ```powershell
 > powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -Deploy
 > ```
@@ -79,7 +79,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -Package
    Game.GetVehicleSystem():EnablePlayerVehicle("Vehicle.w_lykan_hypersport", true, false)
    ```
    然后按 **V 键** 即可在车库列表召唤。
-2. **Virtual Car Dealer 车商购买**：在电脑网页端车商界面直接购买。
+2. **Virtual Car Dealer 车商购买**：在电脑网页端车商界面直接购买（需要安装虚拟汽车经销商，N网直接搜即可。
 
 ---
 
@@ -115,3 +115,5 @@ tools/
   check-env.ps1                      环境自检脚本
 docs/                                开发路线图、文件结构与排错文档
 ```
+## 实机演示视频
+ https://v.douyin.com/VMQ60cLBWOk/
