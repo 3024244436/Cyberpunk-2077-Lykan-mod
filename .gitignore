@@ -1,0 +1,16 @@
+# Temporary & build output
+.tmp/
+dist/
+
+# Large raw 3D source files (Blender / FBX / raw GLB intermediates)
+assets/
+mod/w_lykan_hypersport/source/raw/
+*.blend
+*.blend1
+*.fbx
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

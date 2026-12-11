@@ -1,0 +1,254 @@
+// ============================================================================
+//  W Motors Lykan Hypersport — 车辆记录（TweakXL）
+//  放置位置（开发期）：r6\tweaks\w_lykan_hypersport\w_lykan_hypersport.tweak
+//  每处 【改】标记都是必须替换成你自己资源的地方
+//  语法参考：本机 r6\tweaks\saleen_s7_lm\saleen_s7_lm.tweak（实测可用）
+//
+//  排错提示：
+//   - 若 TweakXL 日志报 “parent record not found”，把下一行的父记录
+//     Vehicle.v_sport1_rayfield_caliburn 改成短名 v_sport1_rayfield_caliburn
+//   - 若报 “record already exists”，说明记录名和别人撞了，换一个带前缀的名字
+// ============================================================================
+package Vehicle
+using RTDB, BaseStats, Driving
+
+// ---- 车辆主记录 -------------------------------------------------------------
+// 【改】记录名建议永远带前缀，避免与其它车 mod / 原版车撞名
+// 继承自 Vehicle_4w_Default（与 saleen_s7_lm 一致），彻底与原版石中剑隔离，绝不影响原版石中剑任何参数！
+w_lykan_hypersport : Vehicle_4w_Default
+{
+	// 【改】你项目里的 .ent 路径（相对 archive 根，反斜杠，不带盘符）
+	entityTemplatePath = "w_lykan_hypersport\vehicles\w_lykan_body.ent";
+	// 【改】必须等于 .ent 的 appearances[].name
+	// 阶段 1（借用 Caliburn 外观）：用原版 ent 里已有的 name
+	// 阶段 4（独立外观）：改成你自己的，如 w_lykan_hypersport__basic
+	appearanceName = "rayfield_caliburn__basic_player_01";
+	destroyedAppearance = "w_lykan_hypersport__burnt";
+
+	displayName = "LocKey#w_lykan_name";
+	manufacturer = "Vehicle.w_motors";              // 【改】需要新增厂商记录，见文件末尾
+
+	vehicleUIData =
+	{
+		productionYear = "2013";
+		driveLayout = "LocKey#w_lykan_driveLayout";   // "中置后驱"
+		horsepower = 780.0f;
+		mass = 1380.0f;
+		info = "LocKey#w_lykan_info";
+	};
+
+	// 图标：需要自建 .inkatlas；没做好之前把下面这行注释掉，车商里会显示空白图标
+	// 图标还没做，先注释掉；做好 .inkatlas 后取消注释
+	// fk< UIIcon > icon = "UIIcon.w_lykan_icon";
+	widgetStyleSheetPath = "base/gameplay/gui/widgets/vehicle/rayfield/rayfield_regular.inkstyle";
+
+	// 音效：先用实测存在的 Quadra Type-66，之后用 Asset Browser 搜 v_car_ 换成更像的
+	player_audio_resource = "v_car_quadra_type_66";
+	traffic_audio_resource = "v_car_quadra_type_66_traffic";
+
+	fxWheelsDecalsFrontOverride = "Vehicle.FxWheels_Sport_M";
+	fxWheelsDecals = "Vehicle.FxWheels_Sport_L";
+
+	enableDestruction = true;
+	destruction = "Vehicle.VehicleDestructionParamsCaliburn";   // Caliburn 尺寸与莱肯接近
+	savable = true;
+
+	visualTags = [ "Premium" ];
+	tags += [ "Sport", "CombatDisabled" ];
+
+	statModifierGroups += [ "VehicleStatPreset.Durable" ];
+	statModifiers +=
+	[
+		{
+			statType = "BaseStats.PowerLevel";
+			modifierType = "Additive";
+			value = 12;
+		} : ConstantStatModifier
+	];
+
+	// ---- 上下车 / 门 / 尾翼 ------------------------------------------------
+	vehDataPackage =
+	{
+		vehSeatSet = "Vehicle.Vehicle2SeatSetDefault";     // 莱肯是两座
+		driverCombat = "DriverCombatTypes.Doors";
+		entering = 2.4f;
+		slideDuration = 0.8f;
+		open_close_duration = 1.2f;
+		normal_open = 1.7f;
+		stealing_open = 4.0f;
+		exitDelay = 0.3f;
+		hasSpoiler = true;
+		spoilerSpeedToDeploy = 20.0f;
+		spoilerSpeedToRetract = 15.0f;
+		windowsRollDown = false;
+		useAuxiliary = true;
+	} : VehicleDataPackageSport1;
+
+	// ---- 轮胎尺寸（已精确对齐 1:1 莱肯模型：前 R=0.3286m/W=0.2656m，后 R=0.3477m/W=0.3319m）----
+	vehWheelDimensionsSetup =
+	{
+		frontPreset =
+		{
+			tireRadius = 0.3286f;
+			rimRadius = 0.2413f;
+			tireWidth = 0.2656f;
+			wheelOffset = 0.00f;
+		} : VehicleWheelDimensionsPreset;
+		backPreset =
+		{
+			tireRadius = 0.3477f;
+			rimRadius = 0.254f;
+			tireWidth = 0.3319f;
+			wheelOffset = 0.00f;
+		} : VehicleWheelDimensionsPreset;
+	} : VehicleWheelDimensionsSetup;
+
+	// ---- 物理：后驱超跑 ----------------------------------------------------
+	vehDriveModelData =
+	{
+		total_mass = 1380.0f;
+		chassis_mass = 1380.0f;
+		// 中置引擎 → 重心偏后偏下；y 负方向为车头，按 Caliburn 基准微调
+		center_of_mass_offset = ( 0.0f, -0.05f, 0.04f );
+		momentOfInertia = ( 2600.0f, 820.0f, 3000.0f );
+		airResistanceFactor = 2.2f;
+		handbrakeBrakingTorque = 1500.0f;
+		turnUpdateMidSpeedThreshold = 25.0f;
+		turnUpdateMaxSpeedThreshold = 45.0f;
+		turnUpdateMidSpeedTurnMul = 0.42f;
+		turnUpdateMidSpeedTurnChangeMul = 1.55f;
+		turnUpdateMaxSpeedTurnMul = 0.17f;
+		turnUpdateMaxSpeedTurnChangeMul = 2.10f;
+		turnUpdateInputDiffProgressionPow = 0.7f;
+		wheelSetup =
+		{
+			frontPreset =
+			{
+				maxBrakingTorque = 720.0f;
+				frictionMulLateral = 0.95f;
+				frictionMulLongitudinal = 0.94f;
+				tireLateralSlipEffectsMul = 1.45f;
+				tireLongitudinalSlipEffectsMul = 1.30f;
+				swaybarStiffness = 28.0f;
+				swaybarLengthScalar = 2.2f;
+				swaybarDisplacementLimit = 0.14f;
+				springStiffness = 21.0f;
+				springDamping = 4100;
+				springReboundDamping = 3900;
+				springBoundDampingLowRate = 2200.0f;
+				springReboundDampingLowRate = 2300.0f;
+				springDampingLowRateCompression = 0.20f;
+				springDampingHighRateCompression = 0.30f;
+				extremeCompressionEventScalor = 0.46f;
+				logicalSuspensionCompressionLength = 0.56f;
+				visualSuspensionDroop = 0.14f;
+				visualSuspensionCompressionLength = 0.04f;
+				wheelsVerticalOffset = 0.02f;
+			} : VehicleWheelDrivingPreset_4_MA_Front;
+			backPreset =
+			{
+				maxBrakingTorque = 800.0f;
+				frictionMulLateral = 1.00f;
+				frictionMulLongitudinal = 0.96f;
+				tireLateralSlipEffectsMul = 1.30f;
+				swaybarStiffness = 20.0f;
+				swaybarLengthScalar = 1.3f;
+				springStiffness = 26.0f;
+				springDamping = 4500;
+				springReboundDamping = 4200;
+				springBoundDampingLowRate = 2500.0f;
+				springReboundDampingLowRate = 2500.0f;
+				springDampingLowRateCompression = 0.20f;
+				springDampingHighRateCompression = 0.30f;
+				extremeCompressionEventScalor = 0.38f;
+				logicalSuspensionCompressionLength = 0.53f;
+				visualSuspensionDroop = 0.12f;
+				visualSuspensionCompressionLength = 0.05f;
+				wheelsVerticalOffset = 0.03f;
+			} : VehicleWheelDrivingPreset_4_MA_Rear;
+		} : VehicleWheelDrivingSetup_4_RWD;      // 莱肯 = 后驱
+
+		driveHelpers =
+		[
+			{ type = "Vehicle.RotationLimiter_HelperType"; }              : RotationLimiter_Exotic,
+			{ type = "Vehicle.RearWheelsFrictionModifier_HelperType"; }   : RearWheelsFrictionModifier_Exotic,
+			{ type = "Vehicle.DriveWheelsAccelerateNoise_HelperType"; }   : DriveWheelsAccelerateNoise_Sport,
+			{ type = "Vehicle.HandbrakeFrictionModifier_HelperType"; }    : HandbrakeFrictionModifier_Exotic,
+			{ type = "Vehicle.UphillDriveHelper_HelperType"; }            : UphillDriveHelper_Standard,
+			{ type = "Vehicle.DynamicDownforceHelper_HelperType"; }       : DynamicDownforceHelper_Exotic,
+			{ type = "Vehicle.InAirGravityModifier_HelperType"; }         : InAirGravityModifier
+		];
+
+		burnOut =
+		{
+			lateralForceMaxSpeed = 6.8f;
+			lateralForceMaxAcceleration = 0.4f;
+			lateralAccelForwardSpeedMaxDecimation = 0.61f;
+			maxLateralAccelSlipRatioMultipler = 0.67f;
+			minLongFrictionCoeff = 0.76f;
+			burnOutGripBonus = 6.8f;
+			gripBonusMaxLaunchSpeed = 11.0f;
+		} : VehicleBurnOut_4w_RWD;
+	} : VehicleDriveModelData_Sport_RWD;
+
+	// ---- 引擎 / 7 速双离合 -------------------------------------------------
+	vehEngineData =
+	{
+		gearCurvesPath = "base\gameplay\vehicles\curves\engine_torque\med_lowcomp_bigturbo.curveset";
+		engineMaxTorque = 960.0f;
+		minRPM = 800.0f;
+		maxRPM = 8000.0f;
+		gearChangeTime = 0.18f;                   // 双离合 → 换挡快
+		fk< VehicleGear >[] gears =
+		[
+			{ minSpeed = 0.0f;   maxSpeed = 14.0f;  minEngineRPM = 900.0f;  maxEngineRPM = 6500.0f; torqueMultiplier = 0.62f; },
+			{ minSpeed = 0.0f;   maxSpeed = 17.0f;  minEngineRPM = 2100.0f; maxEngineRPM = 8000.0f; torqueMultiplier = 0.56f; },
+			{ minSpeed = 10.0f;  maxSpeed = 21.0f;  minEngineRPM = 2600.0f; maxEngineRPM = 7200.0f; torqueMultiplier = 0.50f; },
+			{ minSpeed = 19.0f;  maxSpeed = 28.0f;  minEngineRPM = 2800.0f; maxEngineRPM = 6800.0f; torqueMultiplier = 0.46f; },
+			{ minSpeed = 26.0f;  maxSpeed = 36.0f;  minEngineRPM = 3000.0f; maxEngineRPM = 6600.0f; torqueMultiplier = 0.44f; },
+			{ minSpeed = 34.0f;  maxSpeed = 46.0f;  minEngineRPM = 3300.0f; maxEngineRPM = 7200.0f; torqueMultiplier = 0.46f; },
+			{ minSpeed = 44.0f;  maxSpeed = 66.0f;  minEngineRPM = 3600.0f; maxEngineRPM = 8000.0f; torqueMultiplier = 0.50f; }
+		];
+	} : VehicleEngineData_4_Sport_Transaxle_Turbo;
+
+	// ---- 相机 --------------------------------------------------------------
+	vehDriver_FPPCameraParams =
+	{
+		lookat_offset_vertical = 0.05f;
+		enable_rear_view = true;
+		rear_view_offset = ( 0.0000, -0.5722, 0.8580 );
+	} : VehicleDriverFPPCameraParamsDefault;
+
+	tppCameraPresets =
+	[
+		"Camera.VehicleTPP_4w_caliburn_High_Close",   "Camera.VehicleTPP_4w_caliburn_High_Medium",
+		"Camera.VehicleTPP_4w_caliburn_High_Far",     "Camera.VehicleTPP_4w_caliburn_High_DriverCombatClose",
+		"Camera.VehicleTPP_4w_caliburn_High_DriverCombatMedium", "Camera.VehicleTPP_4w_caliburn_High_DriverCombatFar",
+		"Camera.VehicleTPP_4w_caliburn_Low_Close",    "Camera.VehicleTPP_4w_caliburn_Low_Medium",
+		"Camera.VehicleTPP_4w_caliburn_Low_Far",      "Camera.VehicleTPP_4w_caliburn_Low_DriverCombatClose",
+		"Camera.VehicleTPP_4w_caliburn_Low_DriverCombatMedium",  "Camera.VehicleTPP_4w_caliburn_Low_DriverCombatFar"
+	];
+
+	drivingParamsPanic = "Driving.Panic_Sport";
+	trafficSuspension = "Vehicle.TrafficSuspension_Sport";
+
+	// ---- Virtual Car Dealer（可选：不装 VCD 就删掉这 4 行）------------------
+	string dealerAtlasPath = "w_lykan_hypersport\gui\dealer_w_lykan.inkatlas";
+	string dealerPartName = "w_lykan_dealer";
+	int dealerPrice = 1000;      // TODO 正式发布前改回 420000
+	int dealerCred = 0;          // TODO 正式发布前改回 55
+}
+
+// ---- 厂商记录 --------------------------------------------------------------
+// 想省事就把上面的 manufacturer 改成 "Vehicle.rayfield"（原版雷菲尔德），并删掉这段。
+// enumName 可选值参考原版厂商图标：rayfield_Logo / quadra_Logo / porsche_Logo …
+w_motors : VehicleManufacturer_Record
+{
+	enumName = "rayfield_Logo";
+}
+
+// ---- 注册进全局车表（车商 / 生成系统）-------------------------------------
+vehicle_list
+{
+	list += [ "Vehicle.w_lykan_hypersport" ];
+}

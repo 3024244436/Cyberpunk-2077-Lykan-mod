@@ -1,0 +1,22 @@
+{
+  "localizationPersistenceOnScreenEntries": [
+    {
+      "femaleVariant": "W Motors Lykan Hypersport Neon Edition",
+      "maleVariant": "",
+      "primaryKey": 0,
+      "secondaryKey": "w_lykan_name"
+    },
+    {
+      "femaleVariant": "中置后驱，3.7 升双涡轮水平对置六缸，780 马力、960 牛·米，7 速双离合。全球仅七台——夜之城就有其中一台。",
+      "maleVariant": "",
+      "primaryKey": 0,
+      "secondaryKey": "w_lykan_info"
+    },
+    {
+      "femaleVariant": "中置后驱",
+      "maleVariant": "",
+      "primaryKey": 0,
+      "secondaryKey": "w_lykan_driveLayout"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "localizationPersistenceOnScreenEntries": [
+    {
+      "femaleVariant": "W Motors Lykan Hypersport Neon Edition",
+      "maleVariant": "",
+      "primaryKey": 0,
+      "secondaryKey": "w_lykan_name"
+    },
+    {
+      "femaleVariant": "Middle-rear mounted 3.7L twin-turbo flat-six. 780 hp, 960 Nm, 7-speed dual-clutch, rear-wheel drive. Seven were ever built — one of them is parked in Night City now.",
+      "maleVariant": "",
+      "primaryKey": 0,
+      "secondaryKey": "w_lykan_info"
+    },
+    {
+      "femaleVariant": "MR / RWD",
+      "maleVariant": "",
+      "primaryKey": 0,
+      "secondaryKey": "w_lykan_driveLayout"
+    }
+  ]
+}

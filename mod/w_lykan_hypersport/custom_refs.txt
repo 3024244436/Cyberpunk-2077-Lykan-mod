@@ -1,0 +1,16 @@
+base\fx\vehicles\_lights\veh_brake_lights.effect
+w_lykan_hypersport\localization\en-us.json
+w_lykan_hypersport\localization\zh-cn.json
+w_lykan_hypersport\vehicles\meshes\v_sport1_rayfield_caliburn__ext01_body_01.mesh
+w_lykan_hypersport\vehicles\meshes\w_lykan_caliper_bl.mesh
+w_lykan_hypersport\vehicles\meshes\w_lykan_caliper_br.mesh
+w_lykan_hypersport\vehicles\meshes\w_lykan_caliper_fl.mesh
+w_lykan_hypersport\vehicles\meshes\w_lykan_caliper_fr.mesh
+w_lykan_hypersport\vehicles\meshes\w_lykan_tire_b_01.mesh
+w_lykan_hypersport\vehicles\meshes\w_lykan_tire_f_01.mesh
+w_lykan_hypersport\vehicles\meshes\w_lykan_wheel_b_01.mesh
+w_lykan_hypersport\vehicles\meshes\w_lykan_wheel_f_01.mesh
+w_lykan_hypersport\vehicles\w_lykan_body.app
+w_lykan_hypersport\vehicles\w_lykan_body.ent
+w_lykan_hypersport\vehicles\w_lykan_deform.rig
+w_lykan_hypersport\vehicles\w_lykan_vehicle.rig

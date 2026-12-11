@@ -1,0 +1,12 @@
+# ArchiveXL 清单：注册本地化文件
+# 文档: https://wiki.redmodding.org/cyberpunk-2077-modding/for-mod-creators-theory/files-and-what-they-do/file-formats/translation-files--json
+#
+# 文件命名必须是 <你的包名>.archive.xl，和 .archive 同目录（archive\pc\mod\）
+# 下面的路径 = 文件在 .archive 内部的路径（反斜杠、相对 archive 根）
+
+localization:
+  onscreens:
+    en-us:
+      - w_lykan_hypersport\localization\en-us.json
+    zh-cn:
+      - w_lykan_hypersport\localization\zh-cn.json
