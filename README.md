@@ -61,12 +61,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -Deploy -Gam
 
 ### 方式三：生成发布压缩包（适配 Vortex / 手动分发）
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -Package
-```
-
-会在 `dist\w_lykan_hypersport.zip` 生成标准目录结构的安装包，可直接拖入 Vortex 安装。
-
+直接下载仓库最后那个压缩包然后拿Vortex安装即可。
 ---
 
 ## 游戏内获取车辆
