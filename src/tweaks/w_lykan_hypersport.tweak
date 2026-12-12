@@ -39,7 +39,7 @@ w_lykan_hypersport : Vehicle_4w_Default
 
 	// 图标：需要自建 .inkatlas；没做好之前把下面这行注释掉，车商里会显示空白图标
 	// 图标还没做，先注释掉；做好 .inkatlas 后取消注释
-	// fk< UIIcon > icon = "UIIcon.w_lykan_icon";
+	fk< UIIcon > icon = "UIIcon.w_lykan_icon";
 	widgetStyleSheetPath = "base/gameplay/gui/widgets/vehicle/rayfield/rayfield_regular.inkstyle";
 
 	// 音效：先用实测存在的 Quadra Type-66，之后用 Asset Browser 搜 v_car_ 换成更像的
@@ -233,7 +233,7 @@ w_lykan_hypersport : Vehicle_4w_Default
 	trafficSuspension = "Vehicle.TrafficSuspension_Sport";
 
 	// ---- Virtual Car Dealer（可选：不装 VCD 就删掉这 4 行）------------------
-	string dealerAtlasPath = "w_lykan_hypersport\gui\dealer_w_lykan.inkatlas";
+	string dealerAtlasPath = "w_lykan_hypersport\gui\w_lykan_icon.inkatlas";
 	string dealerPartName = "w_lykan_dealer";
 	int dealerPrice = 1000;      // TODO 正式发布前改回 420000
 	int dealerCred = 0;          // TODO 正式发布前改回 55

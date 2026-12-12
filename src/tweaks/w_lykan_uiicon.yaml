@@ -1,0 +1,4 @@
+UIIcon.w_lykan_icon:
+  $type: UIIcon_Record
+  atlasResourcePath: w_lykan_hypersport\gui\w_lykan_icon.inkatlas
+  atlasPartName: w_lykan_icon
