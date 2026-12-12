@@ -41,7 +41,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -Deploy -Gam
 > powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -Deploy
 > ```
 
-脚本会自动把以下文件复制到游戏目录：
+脚本会自动把以下文件复制到游戏目录（注意根目录不是exe文件那个目录）：
+
 - `mod\w_lykan_hypersport\packed\archive\pc\mod\w_lykan_hypersport.archive` → `<游戏根目录>\archive\pc\mod\`
 - `mod\w_lykan_hypersport\packed\archive\pc\mod\w_lykan_hypersport.archive.xl` → `<游戏根目录>\archive\pc\mod\`
 - `src\tweaks\w_lykan_hypersport.tweak` → `<游戏根目录>\r6\tweaks\w_lykan_hypersport\`
@@ -62,7 +63,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -Deploy -Gam
 ### 方式三：生成发布压缩包（适配 Vortex / 手动分发）
 
 直接下载仓库最后那个压缩包然后拿Vortex安装即可。
----
+------------------------------------------------
 
 ## 游戏内获取车辆
 
@@ -73,6 +74,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -Deploy -Gam
    ```lua
    Game.GetVehicleSystem():EnablePlayerVehicle("Vehicle.w_lykan_hypersport", true, false)
    ```
+
    然后按 **V 键** 即可在车库列表召唤。
 2. **Virtual Car Dealer 车商购买**：在电脑网页端车商界面直接购买（需要安装虚拟汽车经销商，N网直接搜即可。
 
@@ -110,5 +112,7 @@ tools/
   check-env.ps1                      环境自检脚本
 docs/                                开发路线图、文件结构与排错文档
 ```
+
 ## 实机演示视频
+
  https://v.douyin.com/VMQ60cLBWOk/
